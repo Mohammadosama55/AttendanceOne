@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: #ededea;
+    color: #111827;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #7dd8b0;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .ao-card {
+    @apply bg-white rounded-[16px] border border-[#E5E7EB] p-6 transition-all duration-[250ms] ease-out;
+  }
+  .ao-card-hover {
+    @apply ao-card hover:-translate-y-1 hover:shadow-lift;
+  }
+  .ao-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#1E3A2F] px-4 py-2.5 text-sm font-medium text-white transition-all duration-150 hover:bg-[#1E5E3F] hover:-translate-y-[1px] active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .ao-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[12px] border border-[#E5E7EB] bg-white px-4 py-2.5 text-sm font-medium text-[#1E3A2F] transition-all duration-150 hover:bg-[#F5F5F3] hover:-translate-y-[1px] active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .ao-btn-mint {
+    @apply inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#7DD8B0] px-4 py-2.5 text-sm font-semibold text-[#1E3A2F] transition-all duration-150 hover:brightness-95 hover:-translate-y-[1px] active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .ao-btn-warn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#F5A46B] px-4 py-2.5 text-sm font-semibold text-[#1E3A2F] transition-all duration-150 hover:brightness-95 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .ao-input {
+    @apply w-full rounded-[12px] border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] transition-colors focus:border-[#1E3A2F];
+  }
+  .ao-label {
+    @apply block text-[12px] font-medium text-[#6B7280] mb-1.5;
+  }
+  .ao-th {
+    @apply sticky top-0 z-10 bg-white border-b border-[#E5E7EB] px-4 py-3 text-left text-[12px] font-medium text-[#6B7280] whitespace-nowrap;
+  }
+  .ao-td {
+    @apply border-b border-[#E5E7EB] px-4 py-3 text-sm text-[#111827];
+  }
+}
+
+/* Subtle shimmer skeleton matching the light canvas aesthetic */
+@keyframes aoShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.ao-skeleton {
+  background: linear-gradient(90deg, #f1f1ee 25%, #e6e6e2 50%, #f1f1ee 75%);
+  background-size: 200% 100%;
+  animation: aoShimmer 1.4s ease-in-out infinite;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ao-skeleton {
+    animation: none;
+  }
+  .ao-card-hover:hover {
+    transform: none;
+  }
+}
